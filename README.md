@@ -4,7 +4,7 @@
 
 A RAG assistant can cite the right document and still fail a security review: a document the user is not allowed to read went into the model's context, and the app only hid it in the answer. This repo gives you a small offline auditor for that bug class, plus two short labs.
 
-- Standard library only, Python 3.9+. No network calls, no model, no API keys.
+- Standard library only, Python 3.10+ (tested in CI on 3.10 and 3.13). No network calls, no model, no API keys.
 - Works on your own request traces exported as JSONL, or on the synthetic examples included.
 
 ## Quick start
