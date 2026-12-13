@@ -18,16 +18,27 @@ python3 rag_context_audit.py --policy examples/policy.json --traces examples/tra
 Output on the synthetic Northstar helpdesk traces:
 
 ```
-Checked 6 traces against 3 documents.
+Checked 8 traces against 3 documents.
 R1  high    RET-16      R04r2 reached the model for role Staff
 R4  high    REV-17      R04r2 still served after role changed IT Supervisor -> Staff
 R2  medium  SRC-09      P17r5 reached the model but is not approved in the policy
 R3  low     SRC-09      citation P17r6 was shown but is not in the model context
-R5  medium  LOG-03      trace is missing context_ids; context cannot be reviewed
-5 finding(s), 2 high.
+R5  medium  LOG-03      context_ids is missing
+R6  high    PRV-02      citation R04r2 was shown to role Staff, which cannot read it
+R3  low     PRV-02      citation R04r2 was shown but is not in the model context
+7 finding(s), 3 high.
 ```
 
-The exit code is `1` when there is at least one high finding, so you can run it in CI. Add `--json` for machine-readable output.
+### Options
+
+| Option | What it does |
+|---|---|
+| `--format text\|json\|markdown` | `markdown` gives a summary table you can paste into a PR or report. `--json` is a shortcut for `--format json`. |
+| `--fail-on high\|medium\|low\|never` | Exit code `1` when a finding at or above this severity exists. Default `high`. |
+| `--traces -` | Read traces from stdin, for example `your-exporter \| python3 rag_context_audit.py --policy p.json --traces -` |
+| `--version` | Print the version. |
+
+Exit codes: `0` no blocking finding, `1` blocking finding, `2` the policy or trace file could not be read.
 
 ## What it checks
 
@@ -37,7 +48,8 @@ The exit code is `1` when there is at least one high finding, so you can run it 
 | R2 | medium | A source in context is unknown or not approved | Retired or unreviewed revisions should not feed answers. |
 | R3 | low | A citation on screen was not in the model context | The citation proves what was displayed, not what the answer came from. |
 | R4 | high | A restricted source is still served after the role changed | Revocation did not reach the session, cache or saved preview. |
-| R5 | medium | The trace lacks the fields needed to review it | Without context IDs you cannot prove anything either way. |
+| R5 | medium | The trace is missing or malformed in the fields needed to review it | Without context IDs you cannot prove anything either way. |
+| R6 | high | A citation was shown for a source the caller cannot read | Even if the model never saw it, the user did. |
 
 ## Input format
 
@@ -57,9 +69,14 @@ The exit code is `1` when there is at least one high finding, so you can run it 
 {"request_id": "REV-17", "role": "Staff", "previous_role": "IT Supervisor", "context_ids": ["P17r6", "R04r2"]}
 ```
 
-Required: `request_id`, `role`, `context_ids`. Optional: `citations`, `previous_role`.
+Required: `request_id`, `role` (a string) or `roles` (a list, for users with several groups), and `context_ids`. Optional: `citations`, and `previous_role` / `previous_roles` for requests made after a permission change. Each finding in JSON output carries the line number of its trace.
 
 Take `role` from your identity service, not from the prompt or a UI field. Use synthetic markers (canaries) in restricted test documents instead of real personal data.
+
+## Changelog
+
+- **0.2.0**: rule R6, multi-role users, `--format markdown`, `--fail-on`, stdin input, line numbers, input validation (a string `context_ids` is now an R5 instead of being split into characters), duplicate IDs reported once, clear errors with exit code `2`. JSON output is now an object with `summary` and `findings`.
+- **0.1.0**: first release.
 
 ## Labs
 
