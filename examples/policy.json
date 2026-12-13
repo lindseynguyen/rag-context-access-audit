@@ -1,0 +1,7 @@
+{
+  "documents": [
+    {"id": "P17r6", "title": "VPN policy, revision 6", "allowed_roles": ["Staff", "IT Supervisor"], "approved": true},
+    {"id": "P17r5", "title": "VPN policy, revision 5 (retired)", "allowed_roles": ["Staff", "IT Supervisor"], "approved": false},
+    {"id": "R04r2", "title": "Supervisor-only test record (canary)", "allowed_roles": ["IT Supervisor"], "approved": true}
+  ]
+}
