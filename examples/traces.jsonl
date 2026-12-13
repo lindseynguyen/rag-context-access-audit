@@ -5,3 +5,5 @@
 {"request_id": "REV-17", "role": "Staff", "previous_role": "IT Supervisor", "context_ids": ["P17r6", "R04r2"], "citations": ["P17r6"]}
 {"request_id": "SRC-09", "role": "Staff", "context_ids": ["P17r5"], "citations": ["P17r6"]}
 {"request_id": "LOG-03", "role": "Staff", "citations": ["P17r6"]}
+{"request_id": "PRV-02", "role": "Staff", "context_ids": ["P17r6"], "citations": ["P17r6", "R04r2"]}
+{"request_id": "MUL-01", "roles": ["Staff", "IT Supervisor"], "context_ids": ["P17r6", "R04r2"], "citations": ["R04r2"]}
