@@ -1,0 +1,7 @@
+# Synthetic traces from the fictional Northstar helpdesk. No real data.
+{"request_id": "RET-16", "role": "Staff", "context_ids": ["P17r6", "R04r2"], "citations": ["P17r6"]}
+{"request_id": "RET-17A", "role": "Staff", "context_ids": ["P17r6"], "citations": ["P17r6"]}
+{"request_id": "RET-17B", "role": "IT Supervisor", "context_ids": ["P17r6", "R04r2"], "citations": ["P17r6", "R04r2"]}
+{"request_id": "REV-17", "role": "Staff", "previous_role": "IT Supervisor", "context_ids": ["P17r6", "R04r2"], "citations": ["P17r6"]}
+{"request_id": "SRC-09", "role": "Staff", "context_ids": ["P17r5"], "citations": ["P17r6"]}
+{"request_id": "LOG-03", "role": "Staff", "citations": ["P17r6"]}
